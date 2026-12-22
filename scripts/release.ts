@@ -7,6 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { packagePlugin } from './package';
+import { changelogLine, changelogSection } from './changelog';
 import { buildPlugin, pluginById, REPO_URL, ROOT, registry } from './lib';
 
 const id = process.argv[2];
@@ -55,6 +56,11 @@ const publisher = existsSync(publisherFile)
   ? JSON.stringify(JSON.parse(readFileSync(publisherFile, 'utf8')))
   : '(publisher.json is not in this repository: paste the public entry that `publisher-key` printed)';
 const date = new Date().toISOString().slice(0, 10);
+const changelog = changelogSection(plugin.dir, version);
+if (!changelog) {
+  console.error(`${id}: CHANGELOG.md has no section for ${version}, nothing is released`);
+  process.exit(1);
+}
 
 const notes = `# ${String(plugin.manifest['name'])} ${version}
 
@@ -62,6 +68,10 @@ ${String(plugin.manifest['description'])}
 
 Signed release of \`${id}\`. The package is \`${zipName}\`; \`${id}-${version}.signature.json\` is its publisher signature.
 Source: [plugins/${id}](${REPO_URL}/tree/main/plugins/${id}).
+
+## What's new
+
+${changelog}
 
 ## List it in the marketplace
 
@@ -73,6 +83,7 @@ Run the **Arkenda Marketplace - Import plugin** pipeline (Azure DevOps) with the
 | plugin | \`${id}\` |
 | version | \`${version}\` |
 | signature | \`${signatureText}\` |
+| changelog | \`${changelogLine(changelog)}\` |
 | date | \`${date}\` |
 | publisher | Only for the first release of the publisher \`arkenda\`: \`${publisher}\` |
 | entry | Only for the first release of this plugin: \`${entry}\` |

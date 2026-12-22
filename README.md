@@ -40,7 +40,8 @@ bun run package <id>     # dist/<id>-<version>.zip, the file the registry import
    `"repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/<id>"`; `ci:check` enforces them.
 2. Add the data file (`theme.json`, `snippets.json`) or the code (`src/`, a `build` script in the plugin's `package.json` that writes
    `package/dist/main.js` and the manifest's `integrity`).
-3. Run `bun run ci:check`.
+3. Add `plugins/<id>/CHANGELOG.md` with a `## [<version>] - <YYYY-MM-DD>` section for its first version.
+4. Run `bun run ci:check`.
 
 ## Releases
 
@@ -49,7 +50,9 @@ it builds, checks, zips and signs the package with the first-party publisher key
 `ARKENDA_PUBLISHER_SIGNING_KEY` and `ARKENDA_PUBLISHER_KID`, never in this repository), and creates the release `<id>-v<version>`
 with the zip and the signature. The release notes give the parameters of the marketplace's *Import plugin* pipeline; approving
 its pull request lists the plugin in the
-[Arkenda Marketplace](https://fsegurai.github.io/arkenda-marketplace/). To ship a change, raise the plugin's `version`.
+[Arkenda Marketplace](https://fsegurai.github.io/arkenda-marketplace/). To ship a change, raise the plugin's `version` and add
+its section at the top of the plugin's `CHANGELOG.md` (`ci:check` refuses a version without one). The release notes show that
+section, and the import pipeline's `changelog` parameter takes it as one line, which users see when they update.
 
 The public half of the publisher key goes in `publisher.json` at the root (what `publisher-key` prints as the publisher entry);
 the notes of the first release carry it.
