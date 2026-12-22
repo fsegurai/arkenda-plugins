@@ -1,0 +1,111 @@
+name: Release
+
+# For every plugin whose manifest version has no GitHub release yet (tag <id>-v<version>): build, check, zip, sign with the
+# first-party publisher key and create the release with the zip and the signature as assets. Running it again changes nothing:
+# a tag that exists is skipped. The release notes give the parameters of the marketplace's "Import plugin" pipeline.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs never overlap; a newer push waits for the running one.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.pending.outputs.matrix }}
+      any: ${{ steps.pending.outputs.any }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: 1.4.3
+      - name: Find the plugin versions without a release
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          items='[]'
+          while read -r id version; do
+            tag="${id}-v${version}"
+            if out="$(gh release view "$tag" --repo "$REPO" 2>&1)"; then
+              echo "$tag already has a release: skipped"
+            elif printf '%s' "$out" | grep -qi 'not found'; then
+              echo "$tag has no release yet"
+              items="$(jq -c --arg id "$id" --arg version "$version" '. + [{id: $id, version: $version}]' <<<"$items")"
+            else
+              echo "::error::Could not look up the release $tag: $out"
+              exit 1
+            fi
+          done < <(bun scripts/list.ts)
+          echo "matrix={\"include\":$items}" >> "$GITHUB_OUTPUT"
+          if [ "$items" = '[]' ]; then echo "any=false" >> "$GITHUB_OUTPUT"; else echo "any=true" >> "$GITHUB_OUTPUT"; fi
+
+  release:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only this job may write, and only to create the release.
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        with:
+          bun-version: 1.4.3
+      # The secrets reach only the two steps that need them, never the build or a pull request.
+      - name: Require the signing secrets
+        env:
+          ARKENDA_PUBLISHER_SIGNING_KEY: ${{ secrets.ARKENDA_PUBLISHER_SIGNING_KEY }}
+          ARKENDA_PUBLISHER_KID: ${{ secrets.ARKENDA_PUBLISHER_KID }}
+        run: |
+          missing=0
+          [ -n "$ARKENDA_PUBLISHER_SIGNING_KEY" ] || { echo "::error::The secret ARKENDA_PUBLISHER_SIGNING_KEY is not set (Settings > Secrets and variables > Actions)."; missing=1; }
+          [ -n "$ARKENDA_PUBLISHER_KID" ] || { echo "::error::The secret ARKENDA_PUBLISHER_KID is not set (Settings > Secrets and variables > Actions)."; missing=1; }
+          exit "$missing"
+      - name: Build, check, zip and sign
+        env:
+          PLUGIN: ${{ matrix.id }}
+          ARKENDA_PUBLISHER_SIGNING_KEY: ${{ secrets.ARKENDA_PUBLISHER_SIGNING_KEY }}
+          ARKENDA_PUBLISHER_KID: ${{ secrets.ARKENDA_PUBLISHER_KID }}
+        run: bun scripts/release.ts "$PLUGIN"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PLUGIN: ${{ matrix.id }}
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          tag="${PLUGIN}-v${VERSION}"
+          # Idempotent: a release made since the plan (a rerun, a second run) is left as it is.
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "$tag already has a release: nothing to do"
+            exit 0
+          fi
+          gh release create "$tag" \
+            "dist/${PLUGIN}-${VERSION}.zip" \
+            "dist/${PLUGIN}-${VERSION}.signature.json" \
+            --repo "$REPO" \
+            --target "$GITHUB_SHA" \
+            --title "${PLUGIN} ${VERSION}" \
+            --notes-file "dist/${PLUGIN}-${VERSION}.notes.md"

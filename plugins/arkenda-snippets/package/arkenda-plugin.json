@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "kind": "snippet-pack",
+  "id": "arkenda-snippets",
+  "name": "Arkenda Snippets",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.0",
+  "description": "Six note templates as snippets: meeting notes, 1:1, weekly review, daily journal, project brief and decision record, with dates and fields to fill.",
+  "author": { "name": "Arkenda", "url": "https://github.com/fsegurai/arkenda-plugins" },
+  "publisher": "arkenda",
+  "license": "MIT",
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/arkenda-snippets",
+  "categories": ["writing", "dates"],
+  "keywords": ["templates", "meeting", "journal", "review"],
+  "platforms": ["web", "desktop", "mobile"]
+}

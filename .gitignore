@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+*.private
+*.zip
+.DS_Store
+.env
+.env.*
+# Plugins with code build into package/dist/.
+plugins/*/package/dist/

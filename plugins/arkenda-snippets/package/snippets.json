@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "snippets": [
+    {
+      "id": "meeting-notes",
+      "label": "Meeting notes",
+      "description": "Attendees, agenda, notes, decisions and action items.",
+      "trigger": ";meeting",
+      "text": "# {{field:Meeting title}}\n\n- **Date:** {{date:dddd D MMMM YYYY}}, {{time}}\n- **Attendees:** {{field:Attendees}}\n- **Facilitator:** {{field:Facilitator}}\n\n## Agenda\n\n1. {{field:First topic}}\n2. \n3. \n\n## Notes\n\n- \n\n## Decisions\n\n- \n\n## Action items\n\n- [ ] {{field:Action}} (owner: {{field:Owner}}, due {{date+7d}})\n\n{{cursor}}"
+    },
+    {
+      "id": "one-on-one",
+      "label": "1:1",
+      "description": "A one-to-one check-in: wins, blockers, feedback and next steps.",
+      "trigger": ";1on1",
+      "text": "# 1:1 with {{field:Name}} ({{date}})\n\n## Check-in\n\nHow are things going? {{field:Mood=Great|Fine|Mixed|Rough}}\n\n## Wins since last time\n\n- \n\n## Blockers and concerns\n\n- \n\n## Feedback\n\n- Given: \n- Received: \n\n## Growth and goals\n\n- \n\n## Next steps\n\n- [ ] {{field:Next step}} (due {{date+7d}})\n\nNext 1:1: {{date+2w}}\n{{cursor}}"
+    },
+    {
+      "id": "weekly-review",
+      "label": "Weekly review",
+      "description": "Look back at the week and plan the next one.",
+      "trigger": ";weekly",
+      "text": "# Weekly review, week of {{date:D MMMM YYYY}}\n\n## What went well\n\n- {{field:A win}}\n\n## What did not go as planned\n\n- \n\n## What I learned\n\n- \n\n## Open loops\n\n- [ ] \n\n## Priorities for next week\n\n1. {{field:Top priority}}\n2. \n3. \n\n## Energy and focus\n\nRating: {{field:Score=1|2|3|4|5}} out of 5. {{field:Why}}\n\nNext review: {{date+1w}}\n{{cursor}}"
+    },
+    {
+      "id": "daily-journal",
+      "label": "Daily journal",
+      "description": "A short end-of-day entry with gratitude and one thing to improve.",
+      "trigger": ";journal",
+      "text": "# {{date:dddd D MMMM YYYY}}\n\n## How I feel\n\n{{field:Mood=Calm|Happy|Tired|Anxious|Excited|Flat}}\n\n## Today\n\n{{field:What happened today}}\n\n## Three good things\n\n1. \n2. \n3. \n\n## One thing to do better tomorrow\n\n- \n\n## Tomorrow\n\n- [ ] {{field:First task}}\n\n{{cursor}}"
+    },
+    {
+      "id": "project-brief",
+      "label": "Project brief",
+      "description": "Problem, goals, scope, milestones, risks and stakeholders.",
+      "trigger": ";brief",
+      "text": "# Project brief: {{field:Project name}}\n\n- **Owner:** {{field:Owner}}\n- **Started:** {{date}}\n- **Target date:** {{date+3m}}\n- **Status:** {{field:Status=Idea|Planned|In progress|On hold|Done}}\n\n## Problem\n\n{{field:Problem statement}}\n\n## Goals\n\n- \n\n## Non-goals\n\n- \n\n## Scope\n\n- In: \n- Out: \n\n## Milestones\n\n| Milestone | Date | Owner |\n|-----------|------|-------|\n| {{field:First milestone}} | {{date+2w}} |  |\n\n## Risks and open questions\n\n- \n\n## Stakeholders\n\n- \n\n{{cursor}}"
+    },
+    {
+      "id": "decision-record",
+      "label": "Decision record",
+      "description": "A lightweight record of a decision, its options and consequences.",
+      "trigger": ";decision",
+      "text": "# Decision: {{field:Short title}}\n\n- **Date:** {{date}}\n- **Status:** {{field:Status=Proposed|Accepted|Superseded|Rejected}}\n- **Deciders:** {{field:Deciders}}\n\n## Context\n\n{{field:Forces at play}}\n\n## Options considered\n\n1. **{{field:Option A}}**: pros and cons\n2. **Option B**: pros and cons\n\n## Decision\n\nWe will {{field:the chosen option}}.\n\n## Consequences\n\n- Good: \n- Costs: \n- Revisit on: {{date+6m}}\n\n{{cursor}}"
+    }
+  ]
+}
