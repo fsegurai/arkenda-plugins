@@ -1,0 +1,13 @@
+{
+  "name": "arkenda-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The first-party plugins of Arkenda, and complete examples for plugin authors.",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "ci:check": "bun scripts/check.ts",
+    "package": "bun scripts/package.ts",
+    "list": "bun scripts/list.ts"
+  }
+}
