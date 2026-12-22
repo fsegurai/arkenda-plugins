@@ -7,8 +7,9 @@ each folder under `plugins/` is a real, signed, published package.
 |--------|------|--------------|
 | [`arkenda-themes`](plugins/arkenda-themes) | theme | Saltmarsh, Terracotta, Tidepool and Orchid Hour: light, dark and Contrast More, with matching editor themes |
 | [`arkenda-snippets`](plugins/arkenda-snippets) | snippet-pack | Meeting notes, 1:1, weekly review, daily journal, project brief, decision record |
+| [`on-this-day`](plugins/on-this-day) | plugin | A dashboard widget with the notes you wrote on today's date in earlier years, newest year first |
 
-More plugins arrive in their own folders (`table-extras`, `on-this-day`).
+`table-extras` (sort, transpose and CSV for Markdown tables) follows in its own folder.
 
 ## Layout
 
