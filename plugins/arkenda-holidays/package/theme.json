@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "christmas",
+      "label": "Christmas",
+      "mode": "both",
+      "tokens": {
+        "--ark-color-bg": "#faf7f0",
+        "--ark-color-bg-subtle": "#f3f1ea",
+        "--ark-color-bg-muted": "#ebe9e2",
+        "--ark-color-bg-hover": "#e6e5dd",
+        "--ark-color-bg-active": "#dedcd5",
+        "--ark-color-elevated": "#fdfcf9",
+        "--ark-color-border": "#dbdad3",
+        "--ark-color-border-strong": "#b4b6ae",
+        "--ark-color-text": "#1f2b22",
+        "--ark-color-text-muted": "#3e483f",
+        "--ark-color-text-subtle": "#586058",
+        "--ark-color-accent": "#b0242e",
+        "--ark-color-accent-hover": "#971f28",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-danger": "#9c2f1f",
+        "--ark-color-success": "#2f6b3a",
+        "--ark-color-warning": "#85600e",
+        "--ark-color-info": "#245f86",
+        "--ark-color-accent-subtle": "rgb(176 36 46 / 0.14)",
+        "--ark-color-selection": "rgb(176 36 46 / 0.28)",
+        "--ark-color-danger-subtle": "rgb(156 47 31 / 0.14)",
+        "--ark-radius-sm": "5px",
+        "--ark-radius-md": "9px",
+        "--ark-radius-lg": "14px"
+      },
+      "darkTokens": {
+        "--ark-color-bg": "#132019",
+        "--ark-color-bg-subtle": "#1a261f",
+        "--ark-color-bg-muted": "#232e27",
+        "--ark-color-bg-hover": "#27332b",
+        "--ark-color-bg-active": "#303b33",
+        "--ark-color-elevated": "#202c25",
+        "--ark-color-border": "#2e3931",
+        "--ark-color-border-strong": "#5b625a",
+        "--ark-color-text": "#f3efe4",
+        "--ark-color-text-muted": "#d4d2c8",
+        "--ark-color-text-subtle": "#b9b9af",
+        "--ark-color-accent": "#f28d8d",
+        "--ark-color-accent-hover": "#f49d9d",
+        "--ark-color-accent-contrast": "#230d0e",
+        "--ark-color-danger": "#ff9f90",
+        "--ark-color-success": "#9fd49a",
+        "--ark-color-warning": "#e8c46c",
+        "--ark-color-info": "#8cc4e0",
+        "--ark-color-accent-subtle": "rgb(242 141 141 / 0.18)",
+        "--ark-color-selection": "rgb(242 141 141 / 0.3)",
+        "--ark-color-danger-subtle": "rgb(255 159 144 / 0.2)",
+        "--ark-radius-sm": "5px",
+        "--ark-radius-md": "9px",
+        "--ark-radius-lg": "14px"
+      },
+      "contrastTokens": {
+        "--ark-color-border": "#8d9189",
+        "--ark-color-border-strong": "#5c645c",
+        "--ark-color-text": "#101611",
+        "--ark-color-text-muted": "#17201a",
+        "--ark-color-text-subtle": "#2c372e",
+        "--ark-color-accent": "#891c24",
+        "--ark-color-accent-hover": "#71171d",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-accent-subtle": "rgb(137 28 36 / 0.14)",
+        "--ark-color-selection": "rgb(137 28 36 / 0.28)"
+      },
+      "contrastDarkTokens": {
+        "--ark-color-border": "#83887f",
+        "--ark-color-border-strong": "#b4b5ab",
+        "--ark-color-text": "#ffffff",
+        "--ark-color-text-muted": "#f9f7f2",
+        "--ark-color-text-subtle": "#f3efe4",
+        "--ark-color-accent": "#f5a6a6",
+        "--ark-color-accent-hover": "#f7b6b6",
+        "--ark-color-accent-contrast": "#230d0e",
+        "--ark-color-accent-subtle": "rgb(245 166 166 / 0.18)",
+        "--ark-color-selection": "rgb(245 166 166 / 0.3)"
+      }
+    },
+    {
+      "id": "holy-week",
+      "label": "Holy Week",
+      "mode": "both",
+      "tokens": {
+        "--ark-color-bg": "#f6f4f8",
+        "--ark-color-bg-subtle": "#f0eef2",
+        "--ark-color-bg-muted": "#e7e5ea",
+        "--ark-color-bg-hover": "#e3e1e6",
+        "--ark-color-bg-active": "#dbd8de",
+        "--ark-color-elevated": "#fbfbfc",
+        "--ark-color-border": "#d9d6dc",
+        "--ark-color-border-strong": "#b3b0b8",
+        "--ark-color-text": "#261f30",
+        "--ark-color-text-muted": "#433d4c",
+        "--ark-color-text-subtle": "#5c5664",
+        "--ark-color-accent": "#5b3a8e",
+        "--ark-color-accent-hover": "#4e327a",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-danger": "#a13a3a",
+        "--ark-color-success": "#4a6828",
+        "--ark-color-warning": "#80601a",
+        "--ark-color-info": "#2c6186",
+        "--ark-color-accent-subtle": "rgb(91 58 142 / 0.14)",
+        "--ark-color-selection": "rgb(91 58 142 / 0.28)",
+        "--ark-color-danger-subtle": "rgb(161 58 58 / 0.14)"
+      },
+      "darkTokens": {
+        "--ark-color-bg": "#1a1622",
+        "--ark-color-bg-subtle": "#201c28",
+        "--ark-color-bg-muted": "#292531",
+        "--ark-color-bg-hover": "#2d2935",
+        "--ark-color-bg-active": "#35313d",
+        "--ark-color-elevated": "#27222f",
+        "--ark-color-border": "#332f3b",
+        "--ark-color-border-strong": "#5d5965",
+        "--ark-color-text": "#ece6f4",
+        "--ark-color-text-muted": "#cfc9d7",
+        "--ark-color-text-subtle": "#b5b0bd",
+        "--ark-color-accent": "#c4a7f0",
+        "--ark-color-accent-hover": "#ccb3f2",
+        "--ark-color-accent-contrast": "#1d1428",
+        "--ark-color-danger": "#f29a9a",
+        "--ark-color-success": "#b5d38a",
+        "--ark-color-warning": "#e3c27a",
+        "--ark-color-info": "#8fc0e3",
+        "--ark-color-accent-subtle": "rgb(196 167 240 / 0.18)",
+        "--ark-color-selection": "rgb(196 167 240 / 0.3)",
+        "--ark-color-danger-subtle": "rgb(242 154 154 / 0.2)"
+      },
+      "contrastTokens": {
+        "--ark-color-border": "#8e8a94",
+        "--ark-color-border-strong": "#605b68",
+        "--ark-color-text": "#131018",
+        "--ark-color-text-muted": "#1d1724",
+        "--ark-color-text-subtle": "#322c3c",
+        "--ark-color-accent": "#472d6f",
+        "--ark-color-accent-hover": "#3a255b",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-accent-subtle": "rgb(71 45 111 / 0.14)",
+        "--ark-color-selection": "rgb(71 45 111 / 0.28)"
+      },
+      "contrastDarkTokens": {
+        "--ark-color-border": "#837e8b",
+        "--ark-color-border-strong": "#b1acb9",
+        "--ark-color-text": "#ffffff",
+        "--ark-color-text-muted": "#f6f3fa",
+        "--ark-color-text-subtle": "#ece6f4",
+        "--ark-color-accent": "#d1baf3",
+        "--ark-color-accent-hover": "#d9c7f5",
+        "--ark-color-accent-contrast": "#1d1428",
+        "--ark-color-accent-subtle": "rgb(209 186 243 / 0.18)",
+        "--ark-color-selection": "rgb(209 186 243 / 0.3)"
+      }
+    },
+    {
+      "id": "costa-rica",
+      "label": "Costa Rica Independence Day",
+      "mode": "both",
+      "tokens": {
+        "--ark-color-bg": "#f7f9fc",
+        "--ark-color-bg-subtle": "#f0f3f6",
+        "--ark-color-bg-muted": "#e7eaef",
+        "--ark-color-bg-hover": "#e3e6eb",
+        "--ark-color-bg-active": "#d9dde3",
+        "--ark-color-elevated": "#fcfdfe",
+        "--ark-color-border": "#d7dbe1",
+        "--ark-color-border-strong": "#aeb4bf",
+        "--ark-color-text": "#14213d",
+        "--ark-color-text-muted": "#343f58",
+        "--ark-color-text-subtle": "#4f596f",
+        "--ark-color-accent": "#1d4aa6",
+        "--ark-color-accent-hover": "#19408f",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-danger": "#bc1a2b",
+        "--ark-color-success": "#2c6838",
+        "--ark-color-warning": "#7f5e0e",
+        "--ark-color-info": "#1a6890",
+        "--ark-color-accent-subtle": "rgb(29 74 166 / 0.14)",
+        "--ark-color-selection": "rgb(29 74 166 / 0.28)",
+        "--ark-color-danger-subtle": "rgb(188 26 43 / 0.14)"
+      },
+      "darkTokens": {
+        "--ark-color-bg": "#0e1830",
+        "--ark-color-bg-subtle": "#151f36",
+        "--ark-color-bg-muted": "#1e273e",
+        "--ark-color-bg-hover": "#222c42",
+        "--ark-color-bg-active": "#2b344a",
+        "--ark-color-elevated": "#1b253c",
+        "--ark-color-border": "#293248",
+        "--ark-color-border-strong": "#565e71",
+        "--ark-color-text": "#eef2fa",
+        "--ark-color-text-muted": "#cfd3de",
+        "--ark-color-text-subtle": "#b4b9c5",
+        "--ark-color-accent": "#8fb2ff",
+        "--ark-color-accent-hover": "#9fbdff",
+        "--ark-color-accent-contrast": "#0b1430",
+        "--ark-color-danger": "#ff8f99",
+        "--ark-color-success": "#9fd49a",
+        "--ark-color-warning": "#e8c46c",
+        "--ark-color-info": "#86c8ea",
+        "--ark-color-accent-subtle": "rgb(143 178 255 / 0.18)",
+        "--ark-color-selection": "rgb(143 178 255 / 0.3)",
+        "--ark-color-danger-subtle": "rgb(255 143 153 / 0.2)"
+      },
+      "contrastTokens": {
+        "--ark-color-border": "#868d9d",
+        "--ark-color-border-strong": "#545d72",
+        "--ark-color-text": "#0a111f",
+        "--ark-color-text-muted": "#0f192e",
+        "--ark-color-text-subtle": "#222e48",
+        "--ark-color-accent": "#173a81",
+        "--ark-color-accent-hover": "#132f6a",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-accent-subtle": "rgb(23 58 129 / 0.14)",
+        "--ark-color-selection": "rgb(23 58 129 / 0.28)"
+      },
+      "contrastDarkTokens": {
+        "--ark-color-border": "#7e8595",
+        "--ark-color-border-strong": "#afb5c1",
+        "--ark-color-text": "#ffffff",
+        "--ark-color-text-muted": "#f7f9fd",
+        "--ark-color-text-subtle": "#eef2fa",
+        "--ark-color-accent": "#a8c3ff",
+        "--ark-color-accent-hover": "#b7ceff",
+        "--ark-color-accent-contrast": "#0b1430",
+        "--ark-color-accent-subtle": "rgb(168 195 255 / 0.18)",
+        "--ark-color-selection": "rgb(168 195 255 / 0.3)"
+      }
+    },
+    {
+      "id": "new-year",
+      "label": "New Year",
+      "mode": "both",
+      "tokens": {
+        "--ark-color-bg": "#faf6ec",
+        "--ark-color-bg-subtle": "#f4f0e6",
+        "--ark-color-bg-muted": "#ebe7dd",
+        "--ark-color-bg-hover": "#e7e3d9",
+        "--ark-color-bg-active": "#dedad1",
+        "--ark-color-elevated": "#fdfbf7",
+        "--ark-color-border": "#dcd8cf",
+        "--ark-color-border-strong": "#b5b2a9",
+        "--ark-color-text": "#23201a",
+        "--ark-color-text-muted": "#413e37",
+        "--ark-color-text-subtle": "#5b5851",
+        "--ark-color-accent": "#735609",
+        "--ark-color-accent-hover": "#634a08",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-danger": "#a3392f",
+        "--ark-color-success": "#3c6a37",
+        "--ark-color-warning": "#984d10",
+        "--ark-color-info": "#2b5c86",
+        "--ark-color-accent-subtle": "rgb(115 86 9 / 0.14)",
+        "--ark-color-selection": "rgb(115 86 9 / 0.28)",
+        "--ark-color-danger-subtle": "rgb(163 57 47 / 0.14)",
+        "--ark-radius-sm": "4px",
+        "--ark-radius-md": "8px",
+        "--ark-radius-lg": "12px"
+      },
+      "darkTokens": {
+        "--ark-color-bg": "#11131d",
+        "--ark-color-bg-subtle": "#181a23",
+        "--ark-color-bg-muted": "#21222b",
+        "--ark-color-bg-hover": "#25272f",
+        "--ark-color-bg-active": "#2e2f37",
+        "--ark-color-elevated": "#1f2029",
+        "--ark-color-border": "#2c2d35",
+        "--ark-color-border-strong": "#59595c",
+        "--ark-color-text": "#f2eee2",
+        "--ark-color-text-muted": "#d3cfc6",
+        "--ark-color-text-subtle": "#b8b5af",
+        "--ark-color-accent": "#e6c66e",
+        "--ark-color-accent-hover": "#eace82",
+        "--ark-color-accent-contrast": "#1a1405",
+        "--ark-color-danger": "#f29b8f",
+        "--ark-color-success": "#a5d48f",
+        "--ark-color-warning": "#f0a86a",
+        "--ark-color-info": "#8fbfe6",
+        "--ark-color-accent-subtle": "rgb(230 198 110 / 0.18)",
+        "--ark-color-selection": "rgb(230 198 110 / 0.3)",
+        "--ark-color-danger-subtle": "rgb(242 155 143 / 0.2)",
+        "--ark-radius-sm": "4px",
+        "--ark-radius-md": "8px",
+        "--ark-radius-lg": "12px"
+      },
+      "contrastTokens": {
+        "--ark-color-border": "#8f8b83",
+        "--ark-color-border-strong": "#5f5c55",
+        "--ark-color-text": "#12100d",
+        "--ark-color-text-muted": "#1a1814",
+        "--ark-color-text-subtle": "#302d27",
+        "--ark-color-accent": "#5a4307",
+        "--ark-color-accent-hover": "#4a3706",
+        "--ark-color-accent-contrast": "#ffffff",
+        "--ark-color-accent-subtle": "rgb(90 67 7 / 0.14)",
+        "--ark-color-selection": "rgb(90 67 7 / 0.28)"
+      },
+      "contrastDarkTokens": {
+        "--ark-color-border": "#828180",
+        "--ark-color-border-strong": "#b3b1ab",
+        "--ark-color-text": "#ffffff",
+        "--ark-color-text-muted": "#f9f7f1",
+        "--ark-color-text-subtle": "#f2eee2",
+        "--ark-color-accent": "#ecd38e",
+        "--ark-color-accent-hover": "#efdba2",
+        "--ark-color-accent-contrast": "#1a1405",
+        "--ark-color-accent-subtle": "rgb(236 211 142 / 0.18)",
+        "--ark-color-selection": "rgb(236 211 142 / 0.3)"
+      }
+    }
+  ],
+  "editorThemes": [
+    {
+      "id": "christmas-light",
+      "label": "Christmas Light",
+      "mode": "light",
+      "ui": {
+        "background": "#faf7f0",
+        "foreground": "#1f2b22",
+        "selection": "#eac9c5",
+        "cursor": "#b0242e",
+        "activeLine": "#f1efe8"
+      },
+      "syntax": {
+        "comment": "#5c695c",
+        "keyword": "#b0242e",
+        "string": "#2c6838",
+        "number": "#85600e",
+        "function": "#245f86",
+        "link": "#245f86"
+      }
+    },
+    {
+      "id": "christmas-dark",
+      "label": "Christmas Dark",
+      "mode": "dark",
+      "ui": {
+        "background": "#132019",
+        "foreground": "#f3efe4",
+        "selection": "#56413c",
+        "cursor": "#f28d8d",
+        "activeLine": "#1c2821"
+      },
+      "syntax": {
+        "comment": "#9aa89c",
+        "keyword": "#f28d8d",
+        "string": "#9fd49a",
+        "number": "#e8c46c",
+        "function": "#8cc4e0",
+        "link": "#8cc4e0"
+      }
+    },
+    {
+      "id": "holy-week-light",
+      "label": "Holy Week Light",
+      "mode": "light",
+      "ui": {
+        "background": "#f6f4f8",
+        "foreground": "#261f30",
+        "selection": "#d4cbe1",
+        "cursor": "#5b3a8e",
+        "activeLine": "#eeebf0"
+      },
+      "syntax": {
+        "comment": "#665d72",
+        "keyword": "#5b3a8e",
+        "string": "#4a6828",
+        "number": "#8a4628",
+        "function": "#2c6186",
+        "link": "#2c6186"
+      }
+    },
+    {
+      "id": "holy-week-dark",
+      "label": "Holy Week Dark",
+      "mode": "dark",
+      "ui": {
+        "background": "#1a1622",
+        "foreground": "#ece6f4",
+        "selection": "#4d4260",
+        "cursor": "#c4a7f0",
+        "activeLine": "#221e2a"
+      },
+      "syntax": {
+        "comment": "#a69cb3",
+        "keyword": "#c4a7f0",
+        "string": "#b5d38a",
+        "number": "#f0b48a",
+        "function": "#8fc0e3",
+        "link": "#8fc0e3"
+      }
+    },
+    {
+      "id": "costa-rica-light",
+      "label": "Costa Rica Independence Day Light",
+      "mode": "light",
+      "ui": {
+        "background": "#f7f9fc",
+        "foreground": "#14213d",
+        "selection": "#c7d3e9",
+        "cursor": "#1d4aa6",
+        "activeLine": "#eef0f4"
+      },
+      "syntax": {
+        "comment": "#58637c",
+        "keyword": "#1d4aa6",
+        "string": "#b0172a",
+        "number": "#7f5e0e",
+        "function": "#1a6890",
+        "link": "#1d4aa6"
+      }
+    },
+    {
+      "id": "costa-rica-dark",
+      "label": "Costa Rica Independence Day Dark",
+      "mode": "dark",
+      "ui": {
+        "background": "#0e1830",
+        "foreground": "#eef2fa",
+        "selection": "#35466e",
+        "cursor": "#8fb2ff",
+        "activeLine": "#172138"
+      },
+      "syntax": {
+        "comment": "#9aa6c0",
+        "keyword": "#8fb2ff",
+        "string": "#ff9aa4",
+        "number": "#e8c46c",
+        "function": "#86c8ea",
+        "link": "#8fb2ff"
+      }
+    },
+    {
+      "id": "new-year-light",
+      "label": "New Year Light",
+      "mode": "light",
+      "ui": {
+        "background": "#faf6ec",
+        "foreground": "#23201a",
+        "selection": "#dcd3ba",
+        "cursor": "#735609",
+        "activeLine": "#f1ede4"
+      },
+      "syntax": {
+        "comment": "#686151",
+        "keyword": "#735609",
+        "string": "#3c6a37",
+        "number": "#984d10",
+        "function": "#2b5c86",
+        "link": "#2b5c86"
+      }
+    },
+    {
+      "id": "new-year-dark",
+      "label": "New Year Dark",
+      "mode": "dark",
+      "ui": {
+        "background": "#11131d",
+        "foreground": "#f2eee2",
+        "selection": "#514935",
+        "cursor": "#e6c66e",
+        "activeLine": "#1a1c25"
+      },
+      "syntax": {
+        "comment": "#9c9888",
+        "keyword": "#e6c66e",
+        "string": "#a5d48f",
+        "number": "#f0a86a",
+        "function": "#8fbfe6",
+        "link": "#8fbfe6"
+      }
+    }
+  ]
+}

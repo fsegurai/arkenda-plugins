@@ -4,6 +4,13 @@ All notable changes to this repository are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each plugin also keeps its own `plugins/<id>/CHANGELOG.md`,
 whose section of a version goes into that plugin's release notes and the marketplace.
 
+## [Unreleased]
+
+### Added
+
+- **Holiday themes** (`arkenda-holidays` 1.0.0): Christmas, Holy Week, Costa Rica Independence Day and New Year, each in
+  light, dark and Contrast More, with matching editor themes.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

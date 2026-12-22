@@ -6,6 +6,7 @@ each folder under `plugins/` is a real, signed, published package.
 | Plugin | Kind | What it adds |
 |--------|------|--------------|
 | [`arkenda-themes`](plugins/arkenda-themes) | theme | Saltmarsh, Terracotta, Tidepool and Orchid Hour: light, dark and Contrast More, with matching editor themes |
+| [`arkenda-holidays`](plugins/arkenda-holidays) | theme | Christmas, Holy Week, Costa Rica Independence Day and New Year: light, dark and Contrast More, with matching editor themes |
 | [`arkenda-snippets`](plugins/arkenda-snippets) | snippet-pack | Meeting notes, 1:1, weekly review, daily journal, project brief, decision record |
 | [`table-extras`](plugins/table-extras) | plugin | Sort a Markdown table by the column at the caret, transpose it, and convert between CSV or TSV and tables, in place |
 | [`on-this-day`](plugins/on-this-day) | plugin | A dashboard widget with the notes you wrote on today's date in earlier years, newest year first |
