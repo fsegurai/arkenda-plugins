@@ -1,0 +1,11 @@
+{
+  "name": "on-this-day",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun build src/main.ts --outfile package/dist/main.js --format esm --minify && node scripts/integrity.mjs",
+    "test": "bun test src"
+  }
+}
