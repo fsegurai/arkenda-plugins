@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "on-this-day",
+  "name": "On this day",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.0",
+  "description": "A widget with the notes you wrote on today's date in earlier years, newest year first, each linked to its note.",
+  "author": {
+    "name": "Arkenda",
+    "url": "https://github.com/fsegurai/arkenda-plugins"
+  },
+  "publisher": "arkenda",
+  "license": "MIT",
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/on-this-day",
+  "categories": [
+    "dates",
+    "navigation"
+  ],
+  "keywords": [
+    "memories",
+    "journal",
+    "history",
+    "widget"
+  ],
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "permissions": [
+    "notes:read",
+    "ui:widgets",
+    "storage"
+  ],
+  "optionalPermissions": [
+    "storage"
+  ],
+  "contributes": {
+    "dashboardWidgets": [
+      {
+        "id": "on-this-day",
+        "title": "On this day",
+        "category": "time",
+        "places": [
+          "dashboard",
+          "aside"
+        ],
+        "defaultPlace": "dashboard"
+      }
+    ]
+  },
+  "entry": "dist/main.js",
+  "integrity": "sha256-4IyMUwzRXzs+VlQua1r9xlTA+aDp6E+4CuFFa6gq7ew="
+}
