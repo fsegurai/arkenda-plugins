@@ -1,51 +1,36 @@
 /**
- * Table extras: sort, transpose and CSV conversion of Markdown tables, through the clipboard. The plugin API has no selection or
- * caret, so each command reads the clipboard (copy the table first), changes the tables in it and writes the result back (paste it).
- * Permissions: `commands` and `clipboard` (needed); `storage` (the sort column setting) and `notifications` (a status line) are optional.
+ * Table extras: sort, transpose and CSV conversion of Markdown tables, edited in place through the editor API.
+ * Each command reads the selection (or, with the caret in a table and nothing selected, the whole table), changes it with the pure
+ * functions of `table.ts` and `csv.ts`, and writes it back as one undo step only if the note did not change meanwhile.
+ * Permissions: `commands` and `editor` (needed); `notifications` (a status line) is optional.
  */
 import { csvToTable, tableToCsv } from './csv';
-import { formatTable, findTables, mapTables, sortTable, TableError, transposeTable } from './table';
+import { caretColumn, formatTable, mapTables, sortTable, TableError, transposeTable } from './table';
+
+type Expand = 'none' | 'block' | 'table';
+
+interface Selection {
+  text: string;
+  from: number;
+  to: number;
+  noteId?: string;
+  expanded: Expand;
+}
 
 interface Ctx {
   commands: { register(command: { id: string; run(): void | Promise<void> }): Promise<unknown> };
-  clipboard: { readText(): Promise<string>; writeText(text: string): Promise<void> };
-  notifications: { show(notification: { title: string; body?: string }): Promise<void> };
-  settings: {
-    registerFields(schema: unknown, onChange: (values: Record<string, unknown>) => void): Promise<unknown>;
-    values(): Promise<Record<string, unknown>>;
+  editor: {
+    getSelection(options?: { expand?: Expand }): Promise<Selection | null>;
+    replaceRange(input: { from: number; to: number; text: string; expect: string; noteId?: string }): Promise<boolean>;
   };
+  notifications: { show(notification: { title: string; body?: string }): Promise<void> };
 }
 
-const SETTINGS = {
-  version: 1,
-  fields: [
-    {
-      key: 'column',
-      type: 'number',
-      label: 'Sort column',
-      description: 'The column the sort commands use, counting from 1 at the left.',
-      min: 1,
-      max: 50,
-      step: 1,
-      default: 1,
-    },
-  ],
-};
+const NO_TABLE = 'Put the caret in a table first';
+const CHANGED = 'The note changed; try again';
 
 const plugin = {
   async activate(ctx: Ctx) {
-    let column = 1;
-    const readColumn = (values: Record<string, unknown>) => {
-      const value = Number(values['column']);
-      column = Number.isInteger(value) && value >= 1 ? value : 1;
-    };
-    try {
-      await ctx.settings.registerFields(SETTINGS, readColumn);
-      readColumn(await ctx.settings.values());
-    } catch {
-      // `storage` is optional: without it the first column is used.
-    }
-
     const say = async (title: string, body?: string) => {
       try {
         await ctx.notifications.show(body ? { title, body } : { title });
@@ -54,42 +39,71 @@ const plugin = {
       }
     };
 
-    /** Reads the clipboard, runs `change` on it, writes the result back and says what happened. */
-    const run = (id: string, change: (text: string) => { text: string; done: string } | { empty: string }) =>
+    /** Writes `text` over the selection; says so when the note moved on. */
+    const replace = async (selection: Selection, text: string, done: string) => {
+      const ok = await ctx.editor.replaceRange({
+        from: selection.from,
+        to: selection.to,
+        text,
+        expect: selection.text,
+        ...(selection.noteId === undefined ? {} : { noteId: selection.noteId }),
+      });
+      await say(ok ? done : CHANGED);
+    };
+
+    /** The commands that change tables: the selection, or the table at the caret. */
+    const onTables = (id: string, change: (selection: Selection, caret: number | null) => { text: string; done: string } | null) =>
       ctx.commands.register({
         id,
         async run() {
           try {
-            const result = change(await ctx.clipboard.readText());
-            if ('empty' in result) return say(result.empty);
-            await ctx.clipboard.writeText(result.text);
-            await say(result.done, 'Paste it where you want it.');
+            const selection = await ctx.editor.getSelection({ expand: 'table' });
+            if (!selection) return say(NO_TABLE);
+            // The caret is only known when nothing is selected: the plain read gives `from === to`.
+            let caret: number | null = null;
+            if (selection.expanded !== 'none') {
+              const plain = await ctx.editor.getSelection({ expand: 'none' });
+              if (plain && plain.from === plain.to && plain.noteId === selection.noteId) caret = plain.from - selection.from;
+            }
+            const result = change(selection, caret);
+            if (!result) return say(NO_TABLE);
+            await replace(selection, result.text, result.done);
           } catch (error) {
-            await say(error instanceof TableError ? error.message : 'The clipboard is not available.');
+            await say(error instanceof TableError ? error.message : 'The editor is not available.');
           }
         },
       });
 
-    const NO_TABLE = { empty: 'No Markdown table on the clipboard. Copy one first.' };
-    const sorter = (direction: 'asc' | 'desc') => (text: string) => {
-      const out = mapTables(text, (table) => formatTable(sortTable(table, column - 1, direction)));
-      return out.count === 0 ? NO_TABLE : { text: out.text, done: `Sorted by column ${column}` };
+    const sorter = (direction: 'asc' | 'desc') => (selection: Selection, caret: number | null) => {
+      // The column at the caret; without a caret (a selection, or none given) the first column.
+      const column = caret === null ? 0 : caretColumn(selection.text, caret);
+      const out = mapTables(selection.text, (table) => formatTable(sortTable(table, column, direction)));
+      return out.count === 0 ? null : { text: out.text, done: `Sorted by column ${column + 1}` };
     };
 
-    await run('sort-ascending', sorter('asc'));
-    await run('sort-descending', sorter('desc'));
-    await run('transpose', (text) => {
-      const out = mapTables(text, (table) => formatTable(transposeTable(table)));
-      return out.count === 0 ? NO_TABLE : { text: out.text, done: 'Table transposed' };
+    await onTables('sort-ascending', sorter('asc'));
+    await onTables('sort-descending', sorter('desc'));
+    await onTables('transpose', (selection) => {
+      const out = mapTables(selection.text, (table) => formatTable(transposeTable(table)));
+      return out.count === 0 ? null : { text: out.text, done: 'Table transposed' };
     });
-    await run('csv-to-table', (text) =>
-      text.trim() === ''
-        ? { empty: 'Copy some CSV or TSV text first.' }
-        : { text: formatTable(csvToTable(text)), done: 'Converted to a table' },
-    );
-    await run('table-to-csv', (text) => {
-      const first = findTables(text).blocks[0];
-      return first ? { text: tableToCsv(first.table), done: 'Converted to CSV' } : NO_TABLE;
+    await onTables('table-to-csv', (selection) => {
+      const out = mapTables(selection.text, tableToCsv, 1);
+      return out.count === 0 ? null : { text: out.text, done: 'Converted to CSV' };
+    });
+
+    await ctx.commands.register({
+      id: 'csv-to-table',
+      async run() {
+        try {
+          const selection = await ctx.editor.getSelection({ expand: 'none' });
+          if (!selection) return say('Open a note and select the CSV or TSV text first');
+          if (selection.text.trim() === '') return say('Select some CSV or TSV text first');
+          await replace(selection, formatTable(csvToTable(selection.text)), 'Converted to a table');
+        } catch (error) {
+          await say(error instanceof TableError ? error.message : 'The editor is not available.');
+        }
+      },
     });
   },
 };

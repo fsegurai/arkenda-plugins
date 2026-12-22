@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "apiVersion": 1,
   "minAppVersion": "1.0.0",
-  "description": "Sort a Markdown table by a column, transpose it, and convert between CSV or TSV and tables, through the clipboard.",
+  "description": "Sort a Markdown table by the column at the caret, transpose it, and convert between CSV or TSV and tables, in place in the editor.",
   "author": {
     "name": "Arkenda",
     "url": "https://github.com/fsegurai/arkenda-plugins"
@@ -30,12 +30,10 @@
   ],
   "permissions": [
     "commands",
-    "clipboard",
-    "storage",
+    "editor",
     "notifications"
   ],
   "optionalPermissions": [
-    "storage",
     "notifications"
   ],
   "contributes": {
@@ -63,5 +61,5 @@
     ]
   },
   "entry": "dist/main.js",
-  "integrity": "sha256-b4gddFNHbg0Yk9OJO/eiSiZS8jHWO/ZmJKZWsJ35Nws="
+  "integrity": "sha256-/7MjX233SlupOrWVxoEK2Fvyya2aEbxuF3Ta5ViCxuY="
 }

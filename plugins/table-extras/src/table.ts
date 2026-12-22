@@ -99,9 +99,13 @@ export function findTables(text: string): { lines: string[]; blocks: Block[] } {
   return { lines, blocks };
 }
 
-/** Replaces every table of `text` with `change(table)`; the rest of the text, and its line ending, stay. Returns the count. */
-export function mapTables(text: string, change: (table: Table) => string): { text: string; count: number } {
-  const { lines, blocks } = findTables(text);
+/**
+ * Replaces every table of `text` (only the first when `limit` is 1) with `change(table)`; the rest of the text, and its line ending,
+ * stay. Returns how many it changed.
+ */
+export function mapTables(text: string, change: (table: Table) => string, limit = Infinity): { text: string; count: number } {
+  const { lines, blocks: found } = findTables(text);
+  const blocks = found.slice(0, limit);
   if (blocks.length === 0) return { text, count: 0 };
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   const out: string[] = [];
@@ -144,4 +148,25 @@ export function transposeTable(table: Table): Table {
   const columns = Array.from({ length: width }, (_, c) => matrix.map((row) => row[c] as string));
   const [header = [], ...rows] = columns;
   return { header, align: header.map(() => null), rows };
+}
+
+/**
+ * The column (0-based) of the cell at `offset` in a table's text: the line holding the offset is read cell by cell, a `\\|` is not a
+ * delimiter, and the separator row counts like any other row. Text before the first pipe is the first column, after the last one the
+ * last; an offset outside the text is clamped to it.
+ */
+export function caretColumn(tableText: string, offset: number): number {
+  const at = Math.min(Math.max(0, Math.trunc(offset)), tableText.length);
+  const start = at === 0 ? 0 : tableText.lastIndexOf('\n', at - 1) + 1;
+  const stop = tableText.indexOf('\n', at);
+  const line = tableText.slice(start, stop === -1 ? undefined : stop);
+  const pos = at - start;
+  const lead = line.length - line.trimStart().length;
+  const leadingPipe = line[lead] === '|' ? lead : -1;
+  let column = 0;
+  for (let i = 0; i < pos && i < line.length; i++) {
+    if (line[i] === '\\' && line[i + 1] === '|') i++;
+    else if (line[i] === '|' && i !== leadingPipe) column++;
+  }
+  return Math.min(column, Math.max(0, splitRow(line).length - 1));
 }
