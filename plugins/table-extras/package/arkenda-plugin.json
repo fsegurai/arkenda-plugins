@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "id": "table-extras",
+  "name": "Table extras",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "1.0.0",
+  "description": "Sort a Markdown table by a column, transpose it, and convert between CSV or TSV and tables, through the clipboard.",
+  "author": {
+    "name": "Arkenda",
+    "url": "https://github.com/fsegurai/arkenda-plugins"
+  },
+  "publisher": "arkenda",
+  "license": "MIT",
+  "repository": "https://github.com/fsegurai/arkenda-plugins/tree/main/plugins/table-extras",
+  "categories": [
+    "tables",
+    "editing"
+  ],
+  "keywords": [
+    "table",
+    "sort",
+    "transpose",
+    "csv"
+  ],
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "permissions": [
+    "commands",
+    "clipboard",
+    "storage",
+    "notifications"
+  ],
+  "optionalPermissions": [
+    "storage",
+    "notifications"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "sort-ascending",
+        "title": "Table extras: Sort table ascending"
+      },
+      {
+        "id": "sort-descending",
+        "title": "Table extras: Sort table descending"
+      },
+      {
+        "id": "transpose",
+        "title": "Table extras: Transpose table"
+      },
+      {
+        "id": "csv-to-table",
+        "title": "Table extras: CSV or TSV to table"
+      },
+      {
+        "id": "table-to-csv",
+        "title": "Table extras: Table to CSV"
+      }
+    ]
+  },
+  "entry": "dist/main.js",
+  "integrity": "sha256-b4gddFNHbg0Yk9OJO/eiSiZS8jHWO/ZmJKZWsJ35Nws="
+}

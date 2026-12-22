@@ -1,0 +1,11 @@
+{
+  "name": "table-extras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "bun build src/main.ts --outfile package/dist/main.js --format esm --minify && bun scripts/integrity.mjs",
+    "test": "bun test src"
+  }
+}
